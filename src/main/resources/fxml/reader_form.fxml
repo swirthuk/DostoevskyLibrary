@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<GridPane xmlns:fx="http://javafx.com/fxml"
+          fx:controller="com.dostoevsky.library.controller.ReaderFormController"
+          hgap="12" vgap="10" prefWidth="560">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24" />
+    </padding>
+
+    <Label text="ФИО" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+    <TextField fx:id="fullNameField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+    <Label text="Телефон" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+    <TextField fx:id="phoneField" promptText="+7-___-___-__-__" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+    <Label text="Почта" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+    <TextField fx:id="emailField" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+    <Label text="Категория" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+    <ComboBox fx:id="typeCombo" prefWidth="220" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+    <Label fx:id="ticketLabel" text="Студенческий билет" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+    <TextField fx:id="ticketField" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+    <Label fx:id="formLabel" text="Форма обучения" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+    <ComboBox fx:id="formCombo" prefWidth="220" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+
+    <CheckBox fx:id="accountCheck" text="Создать учётную запись для входа"
+              GridPane.rowIndex="6" GridPane.columnIndex="1" />
+
+    <Label fx:id="loginLabel" text="Логин" GridPane.rowIndex="7" GridPane.columnIndex="0" />
+    <TextField fx:id="loginField" GridPane.rowIndex="7" GridPane.columnIndex="1" />
+
+    <Label fx:id="passwordLabel" text="Пароль" GridPane.rowIndex="8" GridPane.columnIndex="0" />
+    <PasswordField fx:id="passwordField" GridPane.rowIndex="8" GridPane.columnIndex="1" />
+
+    <Label fx:id="confirmLabel" text="Повтор пароля" GridPane.rowIndex="9" GridPane.columnIndex="0" />
+    <PasswordField fx:id="confirmField" GridPane.rowIndex="9" GridPane.columnIndex="1" />
+
+    <Label fx:id="errorLabel" styleClass="error-text" visible="false" managed="false" wrapText="true"
+           GridPane.rowIndex="10" GridPane.columnIndex="0" GridPane.columnSpan="2" />
+
+    <HBox spacing="10" alignment="CENTER_RIGHT" GridPane.rowIndex="11" GridPane.columnIndex="1">
+        <Button text="Сохранить" onAction="#onSave" styleClass="primary" defaultButton="true" />
+        <Button text="Отмена" onAction="#onCancel" cancelButton="true" />
+    </HBox>
+</GridPane>

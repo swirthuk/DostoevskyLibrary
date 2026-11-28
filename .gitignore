@@ -1,0 +1,28 @@
+# Сборка и артефакты
+target/
+build/
+out/
+*.class
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# Локальная конфигурация с реальными доступами к БД (см. application.properties.example)
+src/main/resources/application.properties
+
+# ОС
+Thumbs.db
+.DS_Store
+
+# JVM crash dumps
+hs_err_pid*.log
+replay_pid*.log

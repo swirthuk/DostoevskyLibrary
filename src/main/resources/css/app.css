@@ -1,0 +1,492 @@
+/*
+ * Библиотека им. Ф. М. Достоевского — визуальная система.
+ *
+ * Направление: скандинавский редакционный дизайн (референс deichman.no):
+ * светлая бумажная поверхность, сдержанная палитра, крупная антиква
+ * в заголовках, аккуратные волосяные линии вместо теней, много воздуха.
+ *
+ * Шрифты: IBM Plex Serif (заголовки) и IBM Plex Sans (интерфейс),
+ * загружаются из resources/fonts в Fonts.java.
+ */
+
+.root {
+    -fx-font-family: "IBM Plex Sans";
+    -fx-font-size: 13.5px;
+    -fx-text-fill: #17150F;
+    -fx-background-color: #FBFAF6;
+
+    -paper: #FBFAF6;
+    -surface: #FFFFFF;
+    -ink: #17150F;
+    -muted: #6E6A60;
+    -line: #E3DFD5;
+    -accent: #1E4D3B;
+    -accent-soft: #E7EFE9;
+}
+
+/* ===================== Типографика ===================== */
+
+.title {
+    -fx-font-family: "IBM Plex Serif";
+    -fx-font-size: 30px;
+    -fx-text-fill: -ink;
+}
+
+.title-small {
+    -fx-font-family: "IBM Plex Serif";
+    -fx-font-size: 21px;
+    -fx-text-fill: -ink;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -muted;
+}
+
+.eyebrow {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -muted;
+}
+
+.muted {
+    -fx-text-fill: -muted;
+}
+
+.error-text {
+    -fx-text-fill: #A6402F;
+    -fx-font-size: 12.5px;
+}
+
+.feedback-ok {
+    -fx-text-fill: #1E4D3B;
+    -fx-font-size: 12.5px;
+}
+
+.feedback-error {
+    -fx-text-fill: #A6402F;
+    -fx-font-size: 12.5px;
+}
+
+/* ===================== Каркас: боковая навигация ===================== */
+
+.sidebar {
+    -fx-background-color: #F5F2EB;
+    -fx-border-color: transparent -line transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 28 18 20 18;
+}
+
+.brand-title {
+    -fx-font-family: "IBM Plex Serif";
+    -fx-font-size: 23px;
+    -fx-text-fill: -ink;
+}
+
+.brand-subtitle {
+    -fx-font-size: 10px;
+    -fx-text-fill: -muted;
+    -fx-padding: 4 0 0 0;
+}
+
+.sidebar .nav-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 2;
+    -fx-border-width: 0 0 0 2;
+    -fx-border-color: transparent;
+    -fx-text-fill: #45413A;
+    -fx-font-size: 12.5px;
+    -fx-padding: 9 10 9 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.sidebar .nav-item:hover {
+    -fx-background-color: #EDE8DE;
+    -fx-text-fill: -ink;
+}
+
+.sidebar .nav-item:focused {
+    -fx-background-color: #EDE8DE;
+}
+
+.sidebar .nav-item.active {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -accent;
+    -fx-text-fill: -ink;
+}
+
+.user-name {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -ink;
+}
+
+.user-role {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -muted;
+}
+
+/* ===================== Рабочая область ===================== */
+
+.content {
+    -fx-background-color: -paper;
+}
+
+.section-title {
+    -fx-font-family: "IBM Plex Serif";
+    -fx-font-size: 28px;
+    -fx-text-fill: -ink;
+}
+
+.section-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -muted;
+}
+
+.content-header {
+    -fx-padding: 26 32 18 32;
+}
+
+.content-body {
+    -fx-padding: 0 32 28 32;
+}
+
+/* ===================== Панели и показатели ===================== */
+
+.panel {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-padding: 18 20 18 20;
+}
+
+.stat-card {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-padding: 16 18 14 18;
+}
+
+.stat-value {
+    -fx-font-family: "IBM Plex Serif";
+    -fx-font-size: 27px;
+    -fx-text-fill: -ink;
+}
+
+.stat-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: -muted;
+}
+
+.stat-caption-alert {
+    -fx-font-size: 11px;
+    -fx-text-fill: #A6402F;
+}
+
+/* ===================== Кнопки ===================== */
+
+.button {
+    -fx-background-color: transparent;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 2;
+    -fx-border-radius: 2;
+    -fx-text-fill: -ink;
+    -fx-font-size: 12.5px;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-border-color: #B9B3A5;
+    -fx-background-color: #F1EDE4;
+}
+
+.button:pressed {
+    -fx-background-color: #E7E2D6;
+}
+
+.button.primary {
+    -fx-background-color: -ink;
+    -fx-border-color: -ink;
+    -fx-text-fill: #FBFAF6;
+}
+
+.button.primary:hover {
+    -fx-background-color: #2E2A22;
+    -fx-border-color: #2E2A22;
+}
+
+.button.quiet {
+    -fx-border-color: transparent;
+    -fx-text-fill: -muted;
+    -fx-padding: 7 8 7 8;
+}
+
+.button.quiet:hover {
+    -fx-text-fill: -ink;
+    -fx-background-color: transparent;
+    -fx-underline: true;
+}
+
+.button.danger {
+    -fx-text-fill: #A6402F;
+    -fx-border-color: #E4CDC6;
+}
+
+.button.danger:hover {
+    -fx-background-color: #F7E9E5;
+    -fx-border-color: #D9B4A9;
+}
+
+/* ===================== Поля ввода ===================== */
+
+.text-field,
+.password-field,
+.combo-box,
+.date-picker {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 2;
+    -fx-border-radius: 2;
+    -fx-padding: 7 10 7 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: -ink;
+    -fx-prompt-text-fill: #A39D90;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: -accent;
+}
+
+/* ===================== Таблицы ===================== */
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F5F2EB;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-size: 38;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -muted;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 10;
+}
+
+.table-row-cell {
+    -fx-background-color: -surface;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 40;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -surface;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F7F4ED;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -accent-soft;
+    -fx-text-fill: -ink;
+}
+
+.table-cell {
+    -fx-text-fill: -ink;
+    -fx-font-size: 12.5px;
+    -fx-padding: 0 10 0 10;
+    -fx-border-width: 0;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12.5px;
+}
+
+/* ===================== Флажки ===================== */
+
+.check-box {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #45413A;
+}
+
+.check-box .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CFC9BC;
+    -fx-border-width: 1;
+    -fx-background-radius: 2;
+    -fx-border-radius: 2;
+    -fx-padding: 2;
+}
+
+.check-box:selected .box {
+    -fx-border-color: #1E4D3B;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #1E4D3B;
+}
+
+/* ===================== Каталог: карточки книг ===================== */
+
+.book-card {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-padding: 0 0 12 0;
+    -fx-cursor: hand;
+    -fx-pref-width: 190;
+}
+
+.book-card:hover {
+    -fx-border-color: #B9B3A5;
+}
+
+.cover {
+    -fx-background-color: #EDE8DE;
+    -fx-border-color: -line;
+    -fx-border-width: 0 0 1 0;
+    -fx-pref-height: 110;
+    -fx-alignment: CENTER;
+}
+
+.cover-initials {
+    -fx-font-family: "IBM Plex Serif";
+    -fx-font-size: 30px;
+    -fx-text-fill: #57524A;
+}
+
+.card-title {
+    -fx-font-family: "IBM Plex Serif";
+    -fx-font-size: 14px;
+    -fx-text-fill: -ink;
+}
+
+.card-author {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -muted;
+}
+
+.card-footer {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -muted;
+    -fx-padding: 6 0 0 0;
+}
+
+.chip-available-card {
+    -fx-background-color: #E7EFE9;
+    -fx-text-fill: #1E4D3B;
+    -fx-font-size: 10px;
+    -fx-padding: 2 6 2 6;
+    -fx-background-radius: 2;
+}
+
+.chip-unavailable-card {
+    -fx-background-color: #F5EBDD;
+    -fx-text-fill: #8A5A1E;
+    -fx-font-size: 10px;
+    -fx-padding: 2 6 2 6;
+    -fx-background-radius: 2;
+}
+
+/* ===================== Метки статусов ===================== */
+
+.chip {
+    -fx-font-size: 10.5px;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 2;
+    -fx-border-radius: 2;
+    -fx-background-color: #EFEBE2;
+    -fx-text-fill: #45413A;
+}
+
+.chip-available {
+    -fx-background-color: #E7EFE9;
+    -fx-text-fill: #1E4D3B;
+}
+
+.chip-issued {
+    -fx-background-color: #F5EBDD;
+    -fx-text-fill: #8A5A1E;
+}
+
+.chip-damaged {
+    -fx-background-color: #F6E4DF;
+    -fx-text-fill: #A6402F;
+}
+
+/* ===================== Экран входа ===================== */
+
+.login-root {
+    -fx-background-color: #F5F2EB;
+}
+
+.login-card {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-padding: 38 40 32 40;
+    -fx-max-width: 420;
+}
+
+.login-title {
+    -fx-font-family: "IBM Plex Serif";
+    -fx-font-size: 27px;
+    -fx-text-fill: -ink;
+}
+
+.login-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -muted;
+}
+
+/* ===================== Разделители ===================== */
+
+.separator .line {
+    -fx-border-color: -line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #D8D2C5;
+    -fx-background-radius: 2;
+}

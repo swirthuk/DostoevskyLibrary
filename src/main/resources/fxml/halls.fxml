@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.dostoevsky.library.controller.HallsController"
+      spacing="12">
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="newHallField" promptText="Название нового зала" prefWidth="300" onAction="#onAdd" />
+        <Button text="Добавить зал" onAction="#onAdd" styleClass="primary" />
+        <HBox HBox.hgrow="ALWAYS" />
+        <Button text="Переименовать" onAction="#onRename" />
+        <Button text="Удалить" onAction="#onDelete" styleClass="danger" />
+    </HBox>
+
+    <TableView fx:id="hallsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="80" maxWidth="120" />
+            <TableColumn fx:id="colName" text="НАЗВАНИЕ" prefWidth="420" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="countLabel" styleClass="eyebrow" text="" />
+        <Label fx:id="feedbackLabel" text="" />
+    </HBox>
+</VBox>

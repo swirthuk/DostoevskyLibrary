@@ -1,0 +1,7 @@
+# Скопируйте этот файл в application.properties (он в .gitignore) и укажите свои доступы.
+#
+# Приоритет настроек: -Ddb.url=... > переменные окружения DB_URL/DB_USER/DB_PASSWORD
+# > этот файл > значения по умолчанию (localhost:3306/dostoevsky_library).
+db.url=jdbc:mysql://localhost:3306/dostoevsky_library?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci
+db.user=root
+db.password=CHANGE_ME

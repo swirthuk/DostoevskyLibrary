@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.dostoevsky.library.controller.IssueLoanController"
+      spacing="12">
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="readerSearchField" promptText="Поиск читателя: ФИО, логин, телефон"
+                   prefWidth="360" onAction="#onSearchReaders" />
+        <Button text="Найти" onAction="#onSearchReaders" />
+        <Button text="Все читатели" onAction="#onResetReaders" styleClass="quiet" />
+    </HBox>
+
+    <Label text="ЧИТАТЕЛЬ" styleClass="eyebrow" />
+    <TableView fx:id="readersTable" prefHeight="180">
+        <columns>
+            <TableColumn fx:id="colReaderName" text="ФИО" prefWidth="300" />
+            <TableColumn fx:id="colReaderType" text="КАТЕГОРИЯ" prefWidth="150" />
+            <TableColumn fx:id="colReaderPhone" text="ТЕЛЕФОН" prefWidth="180" />
+            <TableColumn fx:id="colReaderLogin" text="ЛОГИН" prefWidth="140" />
+        </columns>
+    </TableView>
+
+    <GridPane hgap="16" vgap="10">
+        <Label text="ЭКЗЕМПЛЯР" styleClass="eyebrow" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <Label text="ЗАЛ ВЫДАЧИ" styleClass="eyebrow" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+        <Label text="ВЕРНУТЬ ДО" styleClass="eyebrow" GridPane.rowIndex="0" GridPane.columnIndex="2" />
+
+        <ComboBox fx:id="copyCombo" prefWidth="420" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <ComboBox fx:id="hallCombo" prefWidth="220" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+        <DatePicker fx:id="returnDatePicker" prefWidth="170" GridPane.rowIndex="1" GridPane.columnIndex="2" />
+    </GridPane>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="Выдать книгу" onAction="#onIssue" styleClass="primary" />
+        <Label fx:id="feedbackLabel" text="" />
+    </HBox>
+</VBox>
