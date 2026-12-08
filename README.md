@@ -59,10 +59,16 @@ DostoevskyLibrary/
 ├── run.cmd                     # запустить клиент
 ├── database/
 │   ├── schema.sql              # 7 таблиц (пересоздаёт БД)
-│   └── seed.sql                # тестовые данные
+│   ├── seed.sql                # тестовые данные
+│   └── erd.sql                 # то же без DROP/CREATE DATABASE — для импорта в Workbench
 ├── docs/
 │   ├── ARCHITECTURE.md         # как всё устроено + вопросы к защите
+│   ├── ER-DIAGRAM.md           # ER-модель и инструкция для MySQL Workbench
+│   ├── er-diagram.png          # готовая ER-диаграмма
 │   └── screenshots/
+├── tools/
+│   ├── api-smoke.ps1           # 24 проверки API
+│   └── erd.py                  # перерисовка ER-диаграммы (Python + Pillow)
 ├── client/                     # JavaFX
 │   ├── pom.xml
 │   └── src/main/
@@ -265,6 +271,17 @@ powershell -ExecutionPolicy Bypass -File tools\api-smoke.ps1
 - поле `year` хранит год издания, потому что тип `YEAR` в MySQL ограничен
   диапазоном 1901–2155, а книги XIX века в него не помещаются;
 - в ТЗ сказано «восемь таблиц», но перечислено семь — реализованы семь.
+
+### ER-диаграмма
+
+![ER-диаграмма](docs/er-diagram.png)
+
+Готовая картинка — `docs/er-diagram.png` (2230×1150, вставляется в отчёт как есть).
+Как получить из неё EER-модель в MySQL Workbench (`.mwb`) за четыре шага,
+таблица связей и та же модель в Mermaid — в [docs/ER-DIAGRAM.md](docs/ER-DIAGRAM.md).
+Скрипт для импорта в Workbench: [database/erd.sql](database/erd.sql)
+(тот же `schema.sql`, но без `DROP DATABASE` / `CREATE DATABASE` / `USE`).
+Перерисовать картинку: `python tools\erd.py docs\er-diagram.png`.
 
 ## Визуальный стиль
 
