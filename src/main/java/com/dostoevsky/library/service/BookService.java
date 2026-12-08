@@ -38,12 +38,16 @@ public class BookService {
             throw new LibraryException("Книга с ISBN " + book.getIsbn() + " уже есть в каталоге");
         }
         bookDao.insert(book);
+        NotificationCenter.push(NotificationCenter.Kind.INFO, "Каталог",
+                "Добавлена книга «" + book.getTitle() + "»");
     }
 
     public void updateBook(Book book) throws SQLException, LibraryException {
         Session.requireLibrarian();
         validate(book);
         bookDao.update(book);
+        NotificationCenter.push(NotificationCenter.Kind.INFO, "Каталог",
+                "Изменена книга «" + book.getTitle() + "»");
     }
 
     /** Удаление книги; при связанных экземплярах выдаётся понятное сообщение. */
@@ -57,6 +61,8 @@ public class BookService {
                     + copies.size() + " экземпляр(ов). Сначала спишите их.");
         }
         bookDao.delete(isbn);
+        NotificationCenter.push(NotificationCenter.Kind.WARNING, "Каталог",
+                "Удалена книга с ISBN " + isbn);
     }
 
     // ---------- Авторы ----------
@@ -87,6 +93,8 @@ public class BookService {
             throw new LibraryException("Инвентарный номер " + copy.getInventoryNumber() + " уже занят");
         }
         copyDao.insert(copy);
+        NotificationCenter.push(NotificationCenter.Kind.INFO, "Экземпляры",
+                "Добавлен экземпляр " + copy.getInventoryNumber());
     }
 
     public void changeCopyStatus(int copyId, String status) throws SQLException, LibraryException {
@@ -96,6 +104,8 @@ public class BookService {
             throw new LibraryException("Недопустимый статус экземпляра: " + status);
         }
         copyDao.updateStatus(copyId, status);
+        NotificationCenter.push(NotificationCenter.Kind.INFO, "Экземпляры",
+                "Статус экземпляра #" + copyId + " изменён на «" + status + "»");
     }
 
     /** Удаление экземпляра; при наличии истории выдач удалять нельзя. */
@@ -111,6 +121,8 @@ public class BookService {
             throw new LibraryException("Нельзя удалить экземпляр "
                     + copy.getInventoryNumber() + ": по нему есть история выдач", e);
         }
+        NotificationCenter.push(NotificationCenter.Kind.WARNING, "Экземпляры",
+                "Удалён экземпляр " + copy.getInventoryNumber());
     }
 
     // ---------- Валидация ----------

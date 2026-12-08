@@ -42,6 +42,7 @@ public class IssueLoanController {
     @FXML
     private void initialize() {
         com.dostoevsky.library.util.EmptyStates.apply(readersTable, "Читатели не найдены");
+        readersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         colReaderName.setCellValueFactory(new PropertyValueFactory<>("fullName"));
         colReaderType.setCellValueFactory(new PropertyValueFactory<>("readerType"));
         colReaderPhone.setCellValueFactory(new PropertyValueFactory<>("phone"));
@@ -55,6 +56,21 @@ public class IssueLoanController {
         } catch (SQLException e) {
             setFeedback("Не удалось загрузить залы: " + e.getMessage(), false);
         }
+        // В списке только свободные экземпляры, поэтому статус не дублируем.
+        copyCombo.setCellFactory(lv -> new javafx.scene.control.ListCell<>() {
+            @Override protected void updateItem(BookCopy item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null
+                        : item.getInventoryNumber() + " — " + item.getBookTitle());
+            }
+        });
+        copyCombo.setButtonCell(new javafx.scene.control.ListCell<>() {
+            @Override protected void updateItem(BookCopy item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null
+                        : item.getInventoryNumber() + " — " + item.getBookTitle());
+            }
+        });
         returnDatePicker.setValue(LocalDate.now().plusDays(14));
         loadReaders(null);
         loadAvailableCopies();

@@ -4,7 +4,9 @@ import com.dostoevsky.library.model.AuthenticatedUser;
 import com.dostoevsky.library.model.Role;
 import com.dostoevsky.library.service.AuthService;
 import com.dostoevsky.library.service.Session;
+import com.dostoevsky.library.service.SessionStore;
 import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -16,9 +18,11 @@ public class LoginController {
 
     @FXML private TextField loginField;
     @FXML private PasswordField passwordField;
+    @FXML private CheckBox rememberCheck;
     @FXML private Label errorLabel;
 
     private final AuthService authService = new AuthService();
+    private final SessionStore sessionStore = new SessionStore();
 
     @FXML
     private void onLogin() {
@@ -37,6 +41,11 @@ public class LoginController {
                 return;
             }
             Session.start(user);
+            if (rememberCheck != null && rememberCheck.isSelected()) {
+                sessionStore.save(user);
+            } else {
+                sessionStore.clear();
+            }
             String title = user.role() == Role.LIBRARIAN
                     ? "Библиотека им. Ф. М. Достоевского — панель библиотекаря"
                     : "Библиотека им. Ф. М. Достоевского — личный кабинет";

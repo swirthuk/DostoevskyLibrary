@@ -1,5 +1,7 @@
 package com.dostoevsky.library;
 
+import com.dostoevsky.library.service.Session;
+import com.dostoevsky.library.service.SessionStore;
 import com.dostoevsky.library.util.Fonts;
 import com.dostoevsky.library.util.Styles;
 import javafx.application.Application;
@@ -9,7 +11,8 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * Точка входа приложения: загружает шрифты и открывает экран входа.
+ * Точка входа: загружает шрифты, пытается восстановить сохранённую сессию,
+ * иначе открывает экран входа.
  */
 public class Main extends Application {
 
@@ -20,31 +23,57 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         Fonts.loadAll();
 
-        Parent root = null;
-        String title = "Библиотека им. Ф. М. Достоевского";
-        try {
-            root = new FXMLLoader(getClass().getResource(LOGIN_VIEW)).load();
+        Parent root;
+        String title;
+        if (restoreSession()) {
+            root = load(SHELL_VIEW);
+            title = "Библиотека им. Ф. М. Достоевского";
+        } else {
+            root = load(LOGIN_VIEW);
             title = "Библиотека – Вход";
-        } catch (Exception e) {
-            System.err.println("Не удалось загрузить экран входа, открываю рабочую область:");
-            e.printStackTrace();
         }
 
         if (root == null) {
-            try {
-                root = new FXMLLoader(getClass().getResource(SHELL_VIEW)).load();
-            } catch (Exception ex) {
-                System.err.println("Критическая ошибка: не удалось загрузить главный экран.");
-                ex.printStackTrace();
-                return;
-            }
+            System.err.println("Критическая ошибка: не удалось загрузить главный экран.");
+            return;
         }
 
         Scene scene = new Scene(root);
         Styles.apply(scene);
         primaryStage.setTitle(title);
         primaryStage.setScene(scene);
+        com.dostoevsky.library.util.WindowSizing.applyMainSize(primaryStage);
         primaryStage.show();
+    }
+
+    /** Восстанавливает сессию, если файл цел и пользователь ещё существует. */
+    private boolean restoreSession() {
+        try {
+            SessionStore store = new SessionStore();
+            var saved = store.restore();
+            if (saved.isEmpty()) {
+                return false;
+            }
+            if (!SessionStore.stillExists(saved.get())) {
+                store.clear();
+                return false;
+            }
+            Session.start(saved.get());
+            return true;
+        } catch (Exception e) {
+            System.err.println("Не удалось восстановить сессию: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private Parent load(String view) {
+        try {
+            return new FXMLLoader(getClass().getResource(view)).load();
+        } catch (Exception e) {
+            System.err.println("Не удалось загрузить " + view + ": " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public static void main(String[] args) {

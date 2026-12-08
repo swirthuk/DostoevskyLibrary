@@ -29,7 +29,6 @@ public class BookCatalogController {
     @FXML private Button addButton;
     @FXML private Label statusLabel;
     @FXML private TableView<Book> bookTable;
-    @FXML private TableColumn<Book, String> colIsbn;
     @FXML private TableColumn<Book, String> colTitle;
     @FXML private TableColumn<Book, String> colAuthorName;
     @FXML private TableColumn<Book, Integer> colYear;
@@ -44,7 +43,6 @@ public class BookCatalogController {
     private void initialize() {
         // Колонки подстраиваются под ширину окна, а не уезжают за край.
         bookTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        colIsbn.setCellValueFactory(new PropertyValueFactory<>("isbn"));
         colTitle.setCellValueFactory(new PropertyValueFactory<>("title"));
         colAuthorName.setCellValueFactory(new PropertyValueFactory<>("authorName"));
         colYear.setCellValueFactory(new PropertyValueFactory<>("year"));
@@ -56,6 +54,16 @@ public class BookCatalogController {
         com.dostoevsky.library.util.EmptyStates.apply(bookTable,
                 "Ничего не найдено. Измените запрос или сбросьте фильтры.");
         loadAllBooks();
+        applyPendingSearch();
+    }
+
+    /** Запрос из верхней строки поиска оболочки. */
+    private void applyPendingSearch() {
+        String pending = com.dostoevsky.library.util.SearchBus.take();
+        if (pending != null && !pending.isBlank()) {
+            searchField.setText(pending);
+            onSearch();
+        }
     }
 
     /** Читателю доступен только просмотр: управление каталогом скрыто и запрещено сервисом. */
@@ -130,7 +138,7 @@ public class BookCatalogController {
         colActions.setCellFactory(param -> new TableCell<>() {
             private final Button editBtn = new Button("Изменить");
             private final Button delBtn = new Button("Удалить");
-            private final HBox pane = new HBox(8, editBtn, delBtn);
+            private final HBox pane = new HBox(6, editBtn, delBtn);
 
             {
                 editBtn.setOnAction(e -> openBookForm(getTableView().getItems().get(getIndex())));
@@ -144,6 +152,34 @@ public class BookCatalogController {
                 setGraphic(empty ? null : pane);
             }
         });
+
+        // Двойной клик по строке открывает карточку книги (там же загрузка обложки).
+        bookTable.setRowFactory(table -> {
+            TableRow<Book> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 2 && !row.isEmpty()) {
+                    openBookCard(row.getItem());
+                }
+            });
+            return row;
+        });
+    }
+
+    private void openBookCard(Book book) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/book_card.fxml"));
+            Parent root = loader.load();
+            ((BookCardController) loader.getController()).setBook(book);
+            Scene scene = new Scene(root);
+            com.dostoevsky.library.util.Styles.apply(scene);
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle(book.getTitle());
+            stage.setScene(scene);
+            stage.showAndWait();
+        } catch (Exception e) {
+            showError("Не удалось открыть карточку книги: " + e.getMessage());
+        }
     }
 
     private void deleteBook(Book book) {

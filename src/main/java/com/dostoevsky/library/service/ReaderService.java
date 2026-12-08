@@ -73,6 +73,8 @@ public class ReaderService {
 
         validate(reader);
         readerDao.insert(reader);
+        NotificationCenter.push(NotificationCenter.Kind.INFO, "Читатели",
+                "Зарегистрирован читатель: " + reader.getFullName());
     }
 
     /**
@@ -108,6 +110,8 @@ public class ReaderService {
 
         validate(reader);
         readerDao.update(reader);
+        NotificationCenter.push(NotificationCenter.Kind.INFO, "Читатели",
+                "Изменены данные читателя: " + reader.getFullName());
     }
 
     private void validate(Reader reader) {

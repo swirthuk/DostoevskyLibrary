@@ -22,6 +22,7 @@ public final class Navigation {
             Stage stage = new Stage();
             stage.setTitle(title);
             stage.setScene(scene);
+            com.dostoevsky.library.util.WindowSizing.applyMainSize(stage);
             stage.show();
             return stage;
         } catch (Exception e) {
@@ -39,6 +40,7 @@ public final class Navigation {
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle(title);
             stage.setScene(scene);
+            com.dostoevsky.library.util.WindowSizing.center(stage);
             stage.show();
             return stage;
         } catch (Exception e) {

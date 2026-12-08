@@ -19,6 +19,12 @@ out/
 # Локальная конфигурация с реальными доступами к БД (см. application.properties.example)
 src/main/resources/application.properties
 
+# Загруженные обложки книг (локальные файлы, не часть исходников)
+covers/
+
+# Сохранённая сессия (если домашний каталог недоступен)
+.dostoevsky-session/
+
 # ОС
 Thumbs.db
 .DS_Store

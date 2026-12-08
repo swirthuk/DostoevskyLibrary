@@ -159,11 +159,38 @@ class LoanServiceIT {
     @Test
     @DisplayName("Просроченные выдачи определяются по планируемой дате")
     void overdueLoansAreDetected() throws SQLException {
-        List<Loan> overdue = loanService.getOverdueLoans();
-        assertTrue(overdue.stream().anyMatch(l -> TEST_INVENTORY.equals(l.getInventoryNumber())
-                        || l.isOverdue()),
-                "ожидалась хотя бы одна просроченная выдача из seed.sql");
-        assertTrue(overdue.stream().allMatch(Loan::isOverdue));
+        // Тест не зависит от текущего состояния seed: сам создаёт просроченную выдачу.
+        int loanId;
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "INSERT INTO loans (reader_id, copy_id, staff_id, issue_date, planned_return_date,"
+                             + " actual_return_date, issue_hall_id, return_hall_id)"
+                             + " VALUES (?, ?, ?, DATE_SUB(CURDATE(), INTERVAL 20 DAY),"
+                             + " DATE_SUB(CURDATE(), INTERVAL 5 DAY), NULL, ?, NULL)",
+                     java.sql.Statement.RETURN_GENERATED_KEYS)) {
+            ps.setInt(1, readerId);
+            ps.setInt(2, copyId);
+            ps.setInt(3, staffId);
+            ps.setInt(4, hallId);
+            ps.executeUpdate();
+            try (var keys = ps.getGeneratedKeys()) {
+                keys.next();
+                loanId = keys.getInt(1);
+            }
+        }
+
+        try {
+            List<Loan> overdue = loanService.getOverdueLoans();
+            assertTrue(overdue.stream().anyMatch(l -> l.getLoanId() == loanId),
+                    "созданная просроченная выдача должна попасть в список");
+            assertTrue(overdue.stream().allMatch(Loan::isOverdue));
+        } finally {
+            try (Connection con = DBUtil.getConnection();
+                 PreparedStatement ps = con.prepareStatement("DELETE FROM loans WHERE loan_id = ?")) {
+                ps.setInt(1, loanId);
+                ps.executeUpdate();
+            }
+        }
     }
 
     @Test

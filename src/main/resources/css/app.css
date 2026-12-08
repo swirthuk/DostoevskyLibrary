@@ -1,40 +1,37 @@
 /*
  * Библиотека им. Ф. М. Достоевского — визуальная система.
  *
- * Направление: скандинавский редакционный дизайн (референс deichman.no):
- * светлая бумажная поверхность, сдержанная палитра, крупная антиква
- * в заголовках, аккуратные волосяные линии вместо теней, много воздуха.
- *
- * Шрифты: IBM Plex Serif (заголовки) и IBM Plex Sans (интерфейс),
- * загружаются из resources/fonts в Fonts.java.
+ * Тёплая бумажная палитра, тёмно-зелёный акцент, линейные иконки,
+ * крупная антиква в заголовках, скруглённые карточки и мягкие тени-линии.
  */
 
 .root {
     -fx-font-family: "IBM Plex Sans";
     -fx-font-size: 13.5px;
-    -fx-text-fill: #17150F;
-    -fx-background-color: #FBFAF6;
+    -fx-text-fill: #211E19;
+    -fx-background-color: #FBF9F4;
 
-    -paper: #FBFAF6;
+    -paper: #FBF9F4;
     -surface: #FFFFFF;
-    -ink: #17150F;
-    -muted: #6E6A60;
-    -line: #E3DFD5;
+    -ink: #211E19;
+    -muted: #7A756A;
+    -line: #E8E3D7;
     -accent: #1E4D3B;
+    -accent-dark: #163B2D;
     -accent-soft: #E7EFE9;
 }
 
 /* ===================== Типографика ===================== */
 
 .title {
-    -fx-font-family: "IBM Plex Serif";
-    -fx-font-size: 30px;
+    -fx-font-family: "Advaken Sans Exp";
+    -fx-font-size: 32px;
     -fx-text-fill: -ink;
 }
 
 .title-small {
-    -fx-font-family: "IBM Plex Serif";
-    -fx-font-size: 21px;
+    -fx-font-family: "Advaken Sans Exp";
+    -fx-font-size: 20px;
     -fx-text-fill: -ink;
 }
 
@@ -67,52 +64,82 @@
     -fx-font-size: 12.5px;
 }
 
-/* ===================== Каркас: боковая навигация ===================== */
+/* ===================== Боковая навигация ===================== */
 
 .sidebar {
-    -fx-background-color: #F5F2EB;
+    -fx-background-color: #FBF9F4;
     -fx-border-color: transparent -line transparent transparent;
     -fx-border-width: 0 1 0 0;
-    -fx-padding: 28 18 20 18;
 }
 
 .brand-title {
-    -fx-font-family: "IBM Plex Serif";
-    -fx-font-size: 23px;
+    -fx-font-family: "Advaken Sans Exp";
+    -fx-font-size: 25px;
     -fx-text-fill: -ink;
 }
 
 .brand-subtitle {
-    -fx-font-size: 10px;
+    -fx-font-size: 9.5px;
     -fx-text-fill: -muted;
-    -fx-padding: 4 0 0 0;
+}
+
+.nav-scroll,
+.nav-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.nav-scroll .scroll-bar:vertical {
+    -fx-pref-width: 6;
 }
 
 .sidebar .nav-item {
     -fx-background-color: transparent;
-    -fx-background-radius: 2;
-    -fx-border-width: 0 0 0 2;
-    -fx-border-color: transparent;
-    -fx-text-fill: #45413A;
-    -fx-font-size: 12.5px;
-    -fx-padding: 9 10 9 12;
+    -fx-background-radius: 8;
+    -fx-border-width: 0;
+    -fx-text-fill: #3B372F;
+    -fx-font-size: 13.5px;
+    -fx-padding: 9 12 9 12;
     -fx-alignment: CENTER_LEFT;
     -fx-cursor: hand;
 }
 
 .sidebar .nav-item:hover {
-    -fx-background-color: #EDE8DE;
+    -fx-background-color: #F1ECE1;
     -fx-text-fill: -ink;
 }
 
 .sidebar .nav-item:focused {
-    -fx-background-color: #EDE8DE;
+    -fx-background-color: #F1ECE1;
 }
 
 .sidebar .nav-item.active {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: -accent;
-    -fx-text-fill: -ink;
+    -fx-background-color: -accent;
+    -fx-text-fill: #FFFFFF;
+}
+
+.sidebar .nav-item.active:hover {
+    -fx-background-color: -accent-dark;
+}
+
+.user-panel {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 12 12 8 12;
+}
+
+.avatar {
+    -fx-background-color: -accent-soft;
+    -fx-background-radius: 17;
+}
+
+.avatar-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: -accent;
 }
 
 .user-name {
@@ -125,15 +152,78 @@
     -fx-text-fill: -muted;
 }
 
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #3B372F;
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 4 4 4;
+    -fx-graphic-text-gap: 8;
+}
+
+.logout-button:hover {
+    -fx-text-fill: #A6402F;
+    -fx-background-color: transparent;
+}
+
+/* ===================== Верхняя строка ===================== */
+
+.top-bar {
+    -fx-background-color: -paper;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.search-box {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 2 12 2 12;
+}
+
+.search-box .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 7 0 7 0;
+    -fx-font-size: 12.5px;
+}
+
+.search-box .text-field:focused {
+    -fx-border-width: 0;
+}
+
+.top-date {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #4A463E;
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 7;
+    -fx-background-radius: 8;
+}
+
+.icon-button:hover {
+    -fx-background-color: #F1ECE1;
+}
+
 /* ===================== Рабочая область ===================== */
 
 .content {
     -fx-background-color: -paper;
 }
 
+.content-header {
+    -fx-padding: 24 32 14 32;
+}
+
 .section-title {
-    -fx-font-family: "IBM Plex Serif";
-    -fx-font-size: 28px;
+    -fx-font-family: "Advaken Sans Exp";
+    -fx-font-size: 32px;
     -fx-text-fill: -ink;
 }
 
@@ -142,103 +232,70 @@
     -fx-text-fill: -muted;
 }
 
-.content-header {
-    -fx-padding: 26 32 18 32;
-}
-
 .content-body {
-    -fx-padding: 0 32 28 32;
+    -fx-padding: 0 32 26 32;
 }
 
-/* ===================== Панели и показатели ===================== */
-
-.panel {
-    -fx-background-color: -surface;
-    -fx-border-color: -line;
-    -fx-border-width: 1;
-    -fx-background-radius: 3;
-    -fx-border-radius: 3;
-    -fx-padding: 18 20 18 20;
-}
-
-.stat-card {
-    -fx-background-color: -surface;
-    -fx-border-color: -line;
-    -fx-border-width: 1;
-    -fx-background-radius: 3;
-    -fx-border-radius: 3;
-    -fx-padding: 16 18 14 18;
-}
-
-.stat-value {
-    -fx-font-family: "IBM Plex Serif";
-    -fx-font-size: 27px;
-    -fx-text-fill: -ink;
-}
-
-.stat-caption {
-    -fx-font-size: 11px;
-    -fx-text-fill: -muted;
-}
-
-.stat-caption-alert {
-    -fx-font-size: 11px;
-    -fx-text-fill: #A6402F;
+.content-scroll,
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
 }
 
 /* ===================== Кнопки ===================== */
 
 .button {
-    -fx-background-color: transparent;
+    -fx-background-color: -surface;
     -fx-border-color: -line;
     -fx-border-width: 1;
-    -fx-background-radius: 2;
-    -fx-border-radius: 2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
     -fx-text-fill: -ink;
     -fx-font-size: 12.5px;
-    -fx-padding: 7 14 7 14;
+    -fx-padding: 8 14 8 14;
     -fx-cursor: hand;
+    -fx-graphic-text-gap: 8;
 }
 
 .button:hover {
-    -fx-border-color: #B9B3A5;
-    -fx-background-color: #F1EDE4;
+    -fx-background-color: #F7F3EA;
+    -fx-border-color: #DCD6C7;
 }
 
 .button:pressed {
-    -fx-background-color: #E7E2D6;
+    -fx-background-color: #F1ECE1;
 }
 
 .button.primary {
-    -fx-background-color: -ink;
-    -fx-border-color: -ink;
-    -fx-text-fill: #FBFAF6;
+    -fx-background-color: -accent;
+    -fx-border-color: -accent;
+    -fx-text-fill: #FFFFFF;
 }
 
 .button.primary:hover {
-    -fx-background-color: #2E2A22;
-    -fx-border-color: #2E2A22;
+    -fx-background-color: -accent-dark;
+    -fx-border-color: -accent-dark;
 }
 
 .button.quiet {
+    -fx-background-color: transparent;
     -fx-border-color: transparent;
-    -fx-text-fill: -muted;
-    -fx-padding: 7 8 7 8;
+    -fx-text-fill: #3B372F;
+    -fx-padding: 8 8 8 8;
 }
 
 .button.quiet:hover {
-    -fx-text-fill: -ink;
-    -fx-background-color: transparent;
-    -fx-underline: true;
+    -fx-background-color: #F1ECE1;
 }
 
 .button.danger {
     -fx-text-fill: #A6402F;
-    -fx-border-color: #E4CDC6;
+    -fx-border-color: #E6C9C0;
 }
 
 .button.danger:hover {
-    -fx-background-color: #F7E9E5;
+    -fx-background-color: #F8ECE8;
     -fx-border-color: #D9B4A9;
 }
 
@@ -251,9 +308,9 @@
     -fx-background-color: -surface;
     -fx-border-color: -line;
     -fx-border-width: 1;
-    -fx-background-radius: 2;
-    -fx-border-radius: 2;
-    -fx-padding: 7 10 7 10;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 8 11 8 11;
     -fx-font-size: 13px;
     -fx-text-fill: -ink;
     -fx-prompt-text-fill: #A39D90;
@@ -266,19 +323,89 @@
     -fx-border-color: -accent;
 }
 
+.check-box {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #3B372F;
+}
+
+.check-box .box {
+    -fx-background-color: -surface;
+    -fx-border-color: #CFC9BC;
+    -fx-border-width: 1;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 2;
+}
+
+.check-box:selected .box {
+    -fx-border-color: -accent;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: -accent;
+}
+
+/* ===================== Карточки показателей ===================== */
+
+.stat-card {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 16 18 14 18;
+}
+
+.stat-value {
+    -fx-font-family: "Advaken Sans Exp";
+    -fx-font-size: 28px;
+    -fx-text-fill: -ink;
+}
+
+.stat-caption {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -muted;
+}
+
+.stat-caption-alert {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #A6402F;
+}
+
+.stat-icon {
+    -fx-background-color: #F4F1E8;
+    -fx-background-radius: 9;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+    -fx-alignment: CENTER;
+}
+
+/* ===================== Панели ===================== */
+
+.panel {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 18 20 18 20;
+}
+
 /* ===================== Таблицы ===================== */
 
 .table-view {
-    -fx-background-color: transparent;
+    -fx-background-color: -surface;
     -fx-border-color: -line;
     -fx-border-width: 1;
-    -fx-background-radius: 3;
-    -fx-border-radius: 3;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
     -fx-padding: 0;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: #F5F2EB;
+    -fx-background-color: transparent;
 }
 
 .table-view .column-header,
@@ -286,21 +413,21 @@
     -fx-background-color: transparent;
     -fx-border-color: transparent transparent -line transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-size: 38;
+    -fx-size: 40;
 }
 
 .table-view .column-header .label {
     -fx-font-size: 10.5px;
     -fx-text-fill: -muted;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 0 0 10;
+    -fx-padding: 0 0 0 12;
 }
 
 .table-row-cell {
     -fx-background-color: -surface;
-    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-color: transparent transparent #F0ECE2 transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-cell-size: 40;
+    -fx-cell-size: 44;
 }
 
 .table-row-cell:odd {
@@ -308,7 +435,7 @@
 }
 
 .table-row-cell:hover {
-    -fx-background-color: #F7F4ED;
+    -fx-background-color: #FAF7F0;
 }
 
 .table-row-cell:selected {
@@ -319,7 +446,7 @@
 .table-cell {
     -fx-text-fill: -ink;
     -fx-font-size: 12.5px;
-    -fx-padding: 0 10 0 10;
+    -fx-padding: 0 12 0 12;
     -fx-border-width: 0;
 }
 
@@ -328,63 +455,114 @@
     -fx-font-size: 12.5px;
 }
 
-/* ===================== Флажки ===================== */
+/* ===================== Метки статусов ===================== */
 
-.check-box {
-    -fx-font-size: 12.5px;
-    -fx-text-fill: #45413A;
+.chip {
+    -fx-font-size: 10.5px;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 999;
+    -fx-background-color: #F1ECE1;
+    -fx-text-fill: #4A463E;
 }
 
-.check-box .box {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #CFC9BC;
+.chip-available {
+    -fx-background-color: #E7EFE9;
+    -fx-text-fill: #1E4D3B;
+}
+
+.chip-issued {
+    -fx-background-color: #F6EAD8;
+    -fx-text-fill: #9A6318;
+}
+
+.chip-damaged {
+    -fx-background-color: #F8E7E2;
+    -fx-text-fill: #A6402F;
+}
+
+.chip-returned {
+    -fx-background-color: #E7EFE9;
+    -fx-text-fill: #1E4D3B;
+}
+
+.chip-overdue {
+    -fx-background-color: #F8E7E2;
+    -fx-text-fill: #A6402F;
+}
+
+.chip-neutral {
+    -fx-background-color: #F1ECE1;
+    -fx-text-fill: #6E6A60;
+}
+
+/* ===================== Популярные книги ===================== */
+
+.popular-card {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-pref-width: 160;
+}
+
+.popular-cover {
+    -fx-background-color: #EFEAE0;
+    -fx-border-color: -line;
     -fx-border-width: 1;
-    -fx-background-radius: 2;
-    -fx-border-radius: 2;
-    -fx-padding: 2;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-min-height: 200;
+    -fx-pref-height: 200;
+    -fx-max-height: 200;
+    -fx-alignment: CENTER;
 }
 
-.check-box:selected .box {
-    -fx-border-color: #1E4D3B;
+.cover-initials {
+    -fx-font-family: "Advaken Sans Exp";
+    -fx-font-size: 30px;
+    -fx-text-fill: #57524A;
 }
 
-.check-box:selected .mark {
-    -fx-background-color: #1E4D3B;
+.popular-title {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -ink;
 }
 
-/* ===================== Каталог: карточки книг ===================== */
+.popular-author {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -muted;
+}
+
+.popular-footer {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: -muted;
+}
+
+/* ===================== Каталог: карточки ===================== */
 
 .book-card {
     -fx-background-color: -surface;
     -fx-border-color: -line;
     -fx-border-width: 1;
-    -fx-background-radius: 3;
-    -fx-border-radius: 3;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
     -fx-padding: 0 0 12 0;
     -fx-cursor: hand;
     -fx-pref-width: 190;
 }
 
 .book-card:hover {
-    -fx-border-color: #B9B3A5;
+    -fx-border-color: #C9C2B2;
 }
 
 .cover {
-    -fx-background-color: #EDE8DE;
+    -fx-background-color: #EFEAE0;
     -fx-border-color: -line;
     -fx-border-width: 0 0 1 0;
     -fx-pref-height: 110;
     -fx-alignment: CENTER;
 }
 
-.cover-initials {
-    -fx-font-family: "IBM Plex Serif";
-    -fx-font-size: 30px;
-    -fx-text-fill: #57524A;
-}
-
 .card-title {
-    -fx-font-family: "IBM Plex Serif";
+    -fx-font-family: "Advaken Sans Exp";
     -fx-font-size: 14px;
     -fx-text-fill: -ink;
 }
@@ -404,62 +582,36 @@
     -fx-background-color: #E7EFE9;
     -fx-text-fill: #1E4D3B;
     -fx-font-size: 10px;
-    -fx-padding: 2 6 2 6;
-    -fx-background-radius: 2;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 999;
 }
 
 .chip-unavailable-card {
-    -fx-background-color: #F5EBDD;
-    -fx-text-fill: #8A5A1E;
+    -fx-background-color: #F6EAD8;
+    -fx-text-fill: #9A6318;
     -fx-font-size: 10px;
-    -fx-padding: 2 6 2 6;
-    -fx-background-radius: 2;
-}
-
-/* ===================== Метки статусов ===================== */
-
-.chip {
-    -fx-font-size: 10.5px;
-    -fx-padding: 3 8 3 8;
-    -fx-background-radius: 2;
-    -fx-border-radius: 2;
-    -fx-background-color: #EFEBE2;
-    -fx-text-fill: #45413A;
-}
-
-.chip-available {
-    -fx-background-color: #E7EFE9;
-    -fx-text-fill: #1E4D3B;
-}
-
-.chip-issued {
-    -fx-background-color: #F5EBDD;
-    -fx-text-fill: #8A5A1E;
-}
-
-.chip-damaged {
-    -fx-background-color: #F6E4DF;
-    -fx-text-fill: #A6402F;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 999;
 }
 
 /* ===================== Экран входа ===================== */
 
 .login-root {
-    -fx-background-color: #F5F2EB;
+    -fx-background-color: #F7F4EC;
 }
 
 .login-card {
     -fx-background-color: -surface;
     -fx-border-color: -line;
     -fx-border-width: 1;
-    -fx-background-radius: 3;
-    -fx-border-radius: 3;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
     -fx-padding: 38 40 32 40;
     -fx-max-width: 420;
 }
 
 .login-title {
-    -fx-font-family: "IBM Plex Serif";
+    -fx-font-family: "Advaken Sans Exp";
     -fx-font-size: 27px;
     -fx-text-fill: -ink;
 }
@@ -469,7 +621,78 @@
     -fx-text-fill: -muted;
 }
 
-/* ===================== Разделители ===================== */
+/* ===================== Всплывающие панели ===================== */
+
+.popup-panel {
+    -fx-background-color: -surface;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(33, 30, 25, 0.14), 20, 0.1, 0, 6);
+}
+
+.popup-header {
+    -fx-padding: 14 16 10 16;
+}
+
+.popup-title {
+    -fx-font-family: "Advaken Sans Exp";
+    -fx-font-size: 16px;
+    -fx-text-fill: -ink;
+}
+
+.popup-empty {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12.5px;
+}
+
+.popup-scroll,
+.popup-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.notice-item {
+    -fx-padding: 12 16 12 16;
+    -fx-border-color: transparent transparent #F0ECE2 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.notice-title {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -ink;
+}
+
+.notice-text {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -muted;
+}
+
+.notice-time {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #A39D90;
+}
+
+.notice-success .notice-title {
+    -fx-text-fill: #1E4D3B;
+}
+
+.notice-warning .notice-title {
+    -fx-text-fill: #A6402F;
+}
+
+.badge {
+    -fx-background-color: #A6402F;
+    -fx-text-fill: white;
+    -fx-font-size: 9px;
+    -fx-padding: 1 5 1 5;
+    -fx-background-radius: 999;
+    -fx-translate-x: 4;
+    -fx-translate-y: -2;
+}
+
+/* ===================== Разделители и прокрутка ===================== */
 
 .separator .line {
     -fx-border-color: -line transparent transparent transparent;
@@ -488,5 +711,5 @@
 
 .scroll-bar .thumb {
     -fx-background-color: #D8D2C5;
-    -fx-background-radius: 2;
+    -fx-background-radius: 999;
 }

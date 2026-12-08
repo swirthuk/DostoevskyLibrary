@@ -19,13 +19,12 @@
     <Label fx:id="statusLabel" styleClass="eyebrow" text="" />
     <TableView fx:id="bookTable" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="120" />
-            <TableColumn fx:id="colTitle" text="НАЗВАНИЕ" prefWidth="240" />
-            <TableColumn fx:id="colAuthorName" text="АВТОР" prefWidth="200" />
-            <TableColumn fx:id="colYear" text="ГОД" prefWidth="60" />
-            <TableColumn fx:id="colGenre" text="ЖАНР" prefWidth="100" />
-            <TableColumn fx:id="colAvailable" text="ДОСТУПНО" prefWidth="80" />
-            <TableColumn fx:id="colActions" text="ДЕЙСТВИЯ" prefWidth="210" />
+            <TableColumn fx:id="colTitle" text="НАЗВАНИЕ" prefWidth="300" />
+            <TableColumn fx:id="colAuthorName" text="АВТОР" prefWidth="280" />
+            <TableColumn fx:id="colYear" text="ГОД" prefWidth="70" />
+            <TableColumn fx:id="colGenre" text="ЖАНР" prefWidth="110" />
+            <TableColumn fx:id="colAvailable" text="ДОСТУПНО" prefWidth="90" />
+            <TableColumn fx:id="colActions" text="ДЕЙСТВИЯ" prefWidth="220" />
         </columns>
     </TableView>
 </VBox>

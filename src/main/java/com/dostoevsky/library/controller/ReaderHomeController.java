@@ -32,6 +32,7 @@ public class ReaderHomeController {
     @FXML
     private void initialize() {
         com.dostoevsky.library.util.EmptyStates.apply(loansTable, "Сейчас у вас нет выданных книг");
+        loansTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         colBook.setCellValueFactory(new PropertyValueFactory<>("bookTitle"));
         colInventory.setCellValueFactory(new PropertyValueFactory<>("inventoryNumber"));
         colPlanned.setCellValueFactory(cell -> new SimpleStringProperty(

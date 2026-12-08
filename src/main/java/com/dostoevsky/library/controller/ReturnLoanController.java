@@ -45,6 +45,7 @@ public class ReturnLoanController {
     private void initialize() {
         com.dostoevsky.library.util.EmptyStates.apply(loansTable,
                 "Активных выдач нет — все книги в фонде");
+        loansTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         colBook.setCellValueFactory(new PropertyValueFactory<>("bookTitle"));
         colReader.setCellValueFactory(new PropertyValueFactory<>("readerName"));
         colInventory.setCellValueFactory(new PropertyValueFactory<>("inventoryNumber"));

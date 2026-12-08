@@ -21,7 +21,7 @@
     </HBox>
 
     <Label text="ЧИТАТЕЛЬ" styleClass="eyebrow" />
-    <TableView fx:id="readersTable" prefHeight="180">
+    <TableView fx:id="readersTable" prefHeight="220">
         <columns>
             <TableColumn fx:id="colReaderName" text="ФИО" prefWidth="300" />
             <TableColumn fx:id="colReaderType" text="КАТЕГОРИЯ" prefWidth="150" />

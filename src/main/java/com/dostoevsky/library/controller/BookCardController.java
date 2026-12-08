@@ -3,21 +3,35 @@ package com.dostoevsky.library.controller;
 import com.dostoevsky.library.model.Book;
 import com.dostoevsky.library.model.BookCopy;
 import com.dostoevsky.library.service.CatalogService;
+import com.dostoevsky.library.service.CoverService;
+import com.dostoevsky.library.service.LibraryException;
+import com.dostoevsky.library.service.Session;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import java.io.File;
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-/** Карточка книги: библиография и физические экземпляры с их статусами. */
+/** Карточка книги: библиография, обложка и физические экземпляры. */
 public class BookCardController {
 
     @FXML private Label coverLabel;
+    @FXML private javafx.scene.layout.StackPane coverPane;
+    @FXML private Button uploadCoverButton;
+    @FXML private Button removeCoverButton;
     @FXML private Label titleLabel;
     @FXML private Label authorLabel;
     @FXML private Label availabilityLabel;
@@ -33,6 +47,9 @@ public class BookCardController {
     @FXML private TableColumn<BookCopy, String> colStatus;
 
     private final CatalogService catalogService = new CatalogService();
+    private final CoverService coverService = new CoverService();
+
+    private Book book;
 
     @FXML
     private void initialize() {
@@ -49,10 +66,16 @@ public class BookCardController {
                 setStyle(empty || value == null ? "" : "-fx-text-fill: " + colorFor(value) + ";");
             }
         });
+
+        boolean librarian = Session.isLibrarian();
+        uploadCoverButton.setVisible(librarian);
+        uploadCoverButton.setManaged(librarian);
+        removeCoverButton.setVisible(librarian);
+        removeCoverButton.setManaged(librarian);
     }
 
     public void setBook(Book book) {
-        coverLabel.setText(initials(book.getTitle()));
+        this.book = book;
         titleLabel.setText(book.getTitle());
         authorLabel.setText(book.getAuthorName());
         isbnLabel.setText("ISBN " + book.getIsbn());
@@ -69,12 +92,66 @@ public class BookCardController {
                 : "Свободных экземпляров нет");
         availabilityLabel.getStyleClass().setAll(available ? "chip-available" : "chip-unavailable-card");
 
+        refreshCover();
+
         try {
             List<BookCopy> copies = catalogService.getCopiesOf(book.getIsbn());
             copiesTable.setItems(FXCollections.observableArrayList(copies));
         } catch (SQLException e) {
             copiesTable.setPlaceholder(new Label("Не удалось загрузить экземпляры"));
         }
+    }
+
+    private void refreshCover() {
+        Image image = coverService.load(book.getIsbn());
+        boolean hasImage = image != null;
+
+        coverPane.getChildren().removeIf(node -> node instanceof ImageView);
+        coverLabel.setVisible(!hasImage);
+        coverLabel.setText(hasImage ? "" : initials(book.getTitle()));
+        if (hasImage) {
+            coverPane.getChildren().add(
+                    com.dostoevsky.library.util.ImageFitting.fill(image, 150, 200));
+        }
+        removeCoverButton.setDisable(!hasImage);
+    }
+
+    @FXML
+    private void onUploadCover() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Обложка для «" + book.getTitle() + "»");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
+                "Изображения", "*.png", "*.jpg", "*.jpeg", "*.webp"));
+        File file = chooser.showOpenDialog(titleLabel.getScene().getWindow());
+        if (file == null) {
+            return;
+        }
+        try {
+            coverService.save(book.getIsbn(), file);
+            refreshCover();
+        } catch (LibraryException e) {
+            alert(Alert.AlertType.WARNING, e.getMessage());
+        } catch (IOException e) {
+            alert(Alert.AlertType.ERROR, "Не удалось сохранить обложку: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onRemoveCover() {
+        try {
+            coverService.remove(book.getIsbn());
+            refreshCover();
+        } catch (LibraryException e) {
+            alert(Alert.AlertType.WARNING, e.getMessage());
+        } catch (IOException e) {
+            alert(Alert.AlertType.ERROR, "Не удалось удалить обложку: " + e.getMessage());
+        }
+    }
+
+    private void alert(Alert.AlertType type, String message) {
+        Alert alert = new Alert(type, message, ButtonType.OK);
+        alert.setHeaderText(null);
+        alert.showAndWait();
     }
 
     private String colorFor(String status) {

@@ -25,6 +25,8 @@ public class HallService {
         Hall hall = new Hall();
         hall.setName(normalized);
         hallDao.insert(hall);
+        NotificationCenter.push(NotificationCenter.Kind.INFO, "Залы",
+                "Добавлен зал «" + normalized + "»");
     }
 
     public void renameHall(int hallId, String name) throws SQLException {
@@ -35,6 +37,8 @@ public class HallService {
         }
         hall.setName(normalize(name));
         hallDao.update(hall);
+        NotificationCenter.push(NotificationCenter.Kind.INFO, "Залы",
+                "Зал переименован в «" + hall.getName() + "»");
     }
 
     public void deleteHall(int hallId) throws SQLException {
@@ -44,6 +48,7 @@ public class HallService {
         } catch (SQLException e) {
             throw new LibraryException("Нельзя удалить зал: по нему есть история выдач", e);
         }
+        NotificationCenter.push(NotificationCenter.Kind.WARNING, "Залы", "Зал удалён");
     }
 
     private String normalize(String name) {

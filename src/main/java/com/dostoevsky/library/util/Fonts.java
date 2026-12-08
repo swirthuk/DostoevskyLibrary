@@ -5,17 +5,21 @@ import java.io.InputStream;
 import java.util.List;
 
 /**
- * Локальные шрифты приложения (кириллица): IBM Plex Serif для заголовков,
- * IBM Plex Sans для интерфейса. Файлы лежат в resources/fonts.
+ * Локальные шрифты приложения.
+ *
+ * <p>Основной шрифт — Advaken Sans Expanded (кириллица + латиница, один вес Regular).
+ * IBM Plex оставлен в ресурсах как запасной вариант: в шрифте Advaken нет символов
+ * «», —, № и …, и JavaFX берёт их из системного шрифта.</p>
  */
 public final class Fonts {
 
     private static final List<String> FILES = List.of(
-            "/fonts/IBMPlexSerif-Regular.ttf",
-            "/fonts/IBMPlexSerif-SemiBold.ttf",
+            "/fonts/AdvakenSans-Expanded.ttf",
             "/fonts/IBMPlexSans-Regular.ttf",
             "/fonts/IBMPlexSans-Medium.ttf",
-            "/fonts/IBMPlexSans-SemiBold.ttf");
+            "/fonts/IBMPlexSans-SemiBold.ttf",
+            "/fonts/IBMPlexSerif-Regular.ttf",
+            "/fonts/IBMPlexSerif-SemiBold.ttf");
 
     private static boolean loaded;
 

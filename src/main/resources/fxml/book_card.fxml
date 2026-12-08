@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -17,7 +18,7 @@
     </padding>
     <top>
         <HBox spacing="18">
-            <StackPane styleClass="cover" prefWidth="150" prefHeight="200" minWidth="150" minHeight="200" maxHeight="200">
+            <StackPane fx:id="coverPane" styleClass="cover" prefWidth="150" prefHeight="200" minWidth="150" minHeight="200" maxHeight="200">
                 <Label fx:id="coverLabel" styleClass="cover-initials" text="" />
             </StackPane>
             <VBox spacing="6">
@@ -49,7 +50,7 @@
             </GridPane>
 
             <Label text="ЭКЗЕМПЛЯРЫ В ФОНДЕ" styleClass="eyebrow" />
-            <TableView fx:id="copiesTable" prefHeight="180" maxHeight="220">
+            <TableView fx:id="copiesTable" prefHeight="170" maxHeight="210">
                 <columns>
                     <TableColumn fx:id="colInventory" text="ИНВ. НОМЕР" prefWidth="180" />
                     <TableColumn fx:id="colStatus" text="СТАТУС" prefWidth="160" />
@@ -62,6 +63,8 @@
             <padding>
                 <Insets top="14" />
             </padding>
+            <Button fx:id="uploadCoverButton" text="Загрузить обложку" onAction="#onUploadCover" />
+            <Button fx:id="removeCoverButton" text="Убрать обложку" onAction="#onRemoveCover" styleClass="quiet" />
             <Button text="Закрыть" onAction="#onClose" styleClass="primary" cancelButton="true" />
         </HBox>
     </bottom>

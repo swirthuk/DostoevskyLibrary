@@ -40,7 +40,8 @@ public class LoanService {
         if (plannedReturnDate.isBefore(LocalDate.now())) {
             throw new LibraryException("Планируемая дата возврата не может быть в прошлом");
         }
-        if (readerDao.findById(readerId) == null) {
+        com.dostoevsky.library.model.Reader reader = readerDao.findById(readerId);
+        if (reader == null) {
             throw new LibraryException("Читатель не найден");
         }
         if (staffDao.findById(staffId) == null) {
@@ -50,7 +51,7 @@ public class LoanService {
             throw new LibraryException("Зал выдачи не найден");
         }
 
-        return DBUtil.inTransaction(connection -> {
+        Loan saved = DBUtil.inTransaction(connection -> {
             BookCopy copy = copyDao.findByIdForUpdate(connection, copyId);
             if (copy == null) {
                 throw new LibraryException("Экземпляр не найден");
@@ -76,6 +77,10 @@ public class LoanService {
             copyDao.updateStatus(connection, copyId, BookCopy.ISSUED);
             return loan;
         });
+
+        NotificationCenter.push(NotificationCenter.Kind.SUCCESS, "Выдача",
+                "«" + saved.getBookTitle() + "» — " + reader.getFullName());
+        return saved;
     }
 
     /**
@@ -92,6 +97,7 @@ public class LoanService {
             throw new LibraryException("Зал возврата не найден");
         }
 
+        Loan[] returned = new Loan[1];
         DBUtil.inTransaction(connection -> {
             Loan loan = loanDao.findByIdForUpdate(connection, loanId);
             if (loan == null) {
@@ -107,8 +113,14 @@ public class LoanService {
             loanDao.markReturned(connection, loanId, Date.valueOf(returnDate), returnHallId, staffId);
             copyDao.updateStatus(connection, loan.getCopyId(),
                     damaged ? BookCopy.DAMAGED : BookCopy.AVAILABLE);
+            returned[0] = loan;
             return null;
         });
+
+        Loan loan = returned[0];
+        NotificationCenter.push(NotificationCenter.Kind.INFO,
+                damaged ? "Возврат с повреждением" : "Возврат",
+                "«" + loan.getBookTitle() + "» — " + loan.getReaderName());
     }
 
     /** Все выдачи (история операций). */

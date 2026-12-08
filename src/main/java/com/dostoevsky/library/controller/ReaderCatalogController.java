@@ -2,6 +2,7 @@ package com.dostoevsky.library.controller;
 
 import com.dostoevsky.library.model.Book;
 import com.dostoevsky.library.service.CatalogService;
+import com.dostoevsky.library.service.CoverService;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -45,6 +46,7 @@ public class ReaderCatalogController {
     @FXML private FlowPane cardsPane;
 
     private final CatalogService catalogService = new CatalogService();
+    private final CoverService coverService = new CoverService();
 
     @FXML
     private void initialize() {
@@ -70,6 +72,16 @@ public class ReaderCatalogController {
         loadFilters();
         showTable();
         reload();
+        applyPendingSearch();
+    }
+
+    /** Запрос из верхней строки поиска оболочки. */
+    private void applyPendingSearch() {
+        String pending = com.dostoevsky.library.util.SearchBus.take();
+        if (pending != null && !pending.isBlank()) {
+            searchField.setText(pending);
+            reload();
+        }
     }
 
     private void loadFilters() {
@@ -184,9 +196,15 @@ public class ReaderCatalogController {
     private VBox bookCard(Book book) {
         StackPane cover = new StackPane();
         cover.getStyleClass().add("cover");
-        Label initials = new Label(initials(book.getTitle()));
-        initials.getStyleClass().add("cover-initials");
-        cover.getChildren().add(initials);
+        javafx.scene.image.Image image = coverService.load(book.getIsbn());
+        if (image != null) {
+            cover.getChildren().add(
+                    com.dostoevsky.library.util.ImageFitting.fill(image, 190, 110));
+        } else {
+            Label initials = new Label(initials(book.getTitle()));
+            initials.getStyleClass().add("cover-initials");
+            cover.getChildren().add(initials);
+        }
 
         Label title = new Label(book.getTitle());
         title.getStyleClass().add("card-title");
