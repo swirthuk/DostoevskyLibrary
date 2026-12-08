@@ -16,13 +16,15 @@ out/
 .classpath
 .factorypath
 
-# Локальная конфигурация с реальными доступами к БД (см. application.properties.example)
-src/main/resources/application.properties
+# Локальная конфигурация: доступы к БД (сервер) и адрес сервера (клиент).
+# Шаблоны лежат рядом: application.properties.example
+**/application.properties
 
-# Загруженные обложки книг (локальные файлы, не часть исходников)
+# Загруженные обложки книг (хранятся на сервере)
 covers/
 
-# Сохранённая сессия (если домашний каталог недоступен)
+# Действующие сессии сервера (токены) и сохранённый вход клиента
+sessions.json
 .dostoevsky-session/
 
 # ОС
