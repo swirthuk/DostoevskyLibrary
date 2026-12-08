@@ -1,0 +1,22 @@
+# Скопируйте этот файл в application.properties (он в .gitignore) и укажите свои доступы.
+#
+# Приоритет настроек: параметр JVM (-Ddb.url=...) > переменные окружения
+# DB_URL / DB_USER / DB_PASSWORD / SERVER_PORT > этот файл > значения по умолчанию.
+
+# --- База данных MySQL ---
+db.url=jdbc:mysql://localhost:3306/dostoevsky_library?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci
+db.user=root
+db.password=CHANGE_ME
+
+# --- HTTP-сервер ---
+# Порт, на котором поднимается Tomcat
+server.port=8080
+
+# Каталог с файлами обложек (относительно каталога запуска сервера)
+covers.dir=covers
+
+# Файл с действующими токенами сессий
+sessions.file=sessions.json
+
+# Сколько дней действует вход («Запомнить меня»)
+session.days=14
