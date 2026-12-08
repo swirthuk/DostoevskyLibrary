@@ -24,6 +24,23 @@ public class LoginController {
     private final ApiClient api = ApiClient.get();
     private final TokenStore tokenStore = new TokenStore();
 
+    /**
+     * При открытии экрана сразу проверяем, жив ли сервер: 401 означает
+     * «сервер работает, но мы не вошли», а отсутствие ответа — «не запущен».
+     */
+    @FXML
+    private void initialize() {
+        try {
+            api.me();
+        } catch (ApiException e) {
+            if (e.isServerUnavailable()) {
+                showError("Сервер не запущен. Запустите start.cmd (или start-server.cmd) "
+                        + "и войдите заново.");
+            }
+            // 401 — это нормально: сервер ответил, просто вход ещё не выполнен
+        }
+    }
+
     @FXML
     private void onLogin() {
         hideError();
