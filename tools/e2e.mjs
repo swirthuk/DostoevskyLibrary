@@ -130,7 +130,12 @@ const found = await evaluate(`(async () => {
 })()`, true);
 check('поиск по каталогу работает', /из 22/.test(found), found);
 
-/* 5. Выход. */
+/* 5. Выход через плашку пользователя. */
+await evaluate(`document.querySelector('#userChip').click()`);
+await sleep(600);
+const hasLogout = await evaluate('!!document.querySelector("#logoutBtn")');
+check('по клику на плашку появляется «Выйти»', hasLogout);
+
 await evaluate(`document.querySelector('#logoutBtn').click()`);
 await sleep(2000);
 const afterLogout = await evaluate('location.pathname');

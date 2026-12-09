@@ -163,6 +163,13 @@ for (const [name, hash] of SECTIONS) {
     await shot(name);
 }
 
+/* Плашка пользователя: по клику показывается имя, роль и «Выйти». */
+await evaluate(`document.querySelector('#userChip').click()`);
+await sleep(600);
+await shot('profile');
+await evaluate(`document.querySelector('#userChip').click()`);
+await sleep(300);
+
 /* Карточка книги — открываем первую карточку в каталоге. */
 await evaluate(`location.hash = '#/${role === 'reader' ? 'reader-catalog' : 'catalog'}'`);
 await sleep(1200);

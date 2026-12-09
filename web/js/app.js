@@ -12,7 +12,6 @@ const ROLE_TITLES = { LIBRARIAN: 'Библиотекарь', READER: 'Читат
 const els = {
     nav: document.getElementById('nav'),
     sidebar: document.getElementById('sidebar'),
-    sidebarUser: document.getElementById('sidebarUser'),
     userChip: document.getElementById('userChip'),
     bell: document.getElementById('bellBtn'),
     search: document.getElementById('globalSearch'),
@@ -25,6 +24,7 @@ const els = {
 const state = { user: null };
 let pages = [];
 let noticesPopover = null;
+let profilePopover = null;
 
 boot();
 
@@ -72,23 +72,85 @@ function renderNav() {
 
 function renderUser() {
     const name = state.user.displayName || state.user.login;
-    const role = ROLE_TITLES[state.user.role] || '';
-
-    els.sidebarUser.innerHTML = `
-        <div class="avatar">${ui.escapeHtml(ui.initials(name))}</div>
-        <div style="min-width:0">
-            <div class="user-name">${ui.escapeHtml(name)}</div>
-            <div class="user-role">${ui.escapeHtml(role)}</div>
-        </div>
-        <button class="icon-btn user-logout" id="logoutBtn" title="Выйти" aria-label="Выйти">
-            ${ui.icon('logout', 17)}
-        </button>`;
 
     els.userChip.innerHTML = `
         <div class="avatar">${ui.escapeHtml(ui.initials(name))}</div>
-        <span class="user-name">${ui.escapeHtml(name)}</span>`;
+        <span class="user-name">${ui.escapeHtml(name)}</span>
+        ${ui.icon('chevron', 14)}`;
 
-    document.getElementById('logoutBtn').addEventListener('click', logout);
+    els.userChip.setAttribute('role', 'button');
+    els.userChip.setAttribute('tabindex', '0');
+    els.userChip.setAttribute('aria-haspopup', 'true');
+    els.userChip.addEventListener('click', (event) => {
+        event.stopPropagation();
+        toggleProfile();
+    });
+    els.userChip.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleProfile();
+        }
+    });
+}
+
+/** Плашка пользователя: по клику — кто вошёл и кнопка выхода. */
+function toggleProfile() {
+    if (profilePopover) {
+        profilePopover.remove();
+        profilePopover = null;
+        return;
+    }
+    closeNotices();
+
+    const name = state.user.displayName || state.user.login;
+    const role = ROLE_TITLES[state.user.role] || '';
+
+    profilePopover = document.createElement('div');
+    profilePopover.className = 'popover profile-popover';
+    profilePopover.innerHTML = `
+        <div class="profile-head">
+            <div class="avatar">${ui.escapeHtml(ui.initials(name))}</div>
+            <div style="min-width:0">
+                <div class="user-name">${ui.escapeHtml(name)}</div>
+                <div class="user-role">${ui.escapeHtml(role)}</div>
+                <div class="small muted">${ui.escapeHtml(state.user.login || '')}</div>
+            </div>
+        </div>
+        <button class="profile-action" type="button" id="logoutBtn">
+            ${ui.icon('logout', 17)} Выйти из аккаунта
+        </button>`;
+
+    document.body.appendChild(profilePopover);
+    const rect = els.userChip.getBoundingClientRect();
+    profilePopover.style.top = `${rect.bottom + 8}px`;
+    profilePopover.style.right = `${Math.max(12, window.innerWidth - rect.right)}px`;
+
+    profilePopover.querySelector('#logoutBtn').addEventListener('click', logout);
+
+    setTimeout(() => {
+        document.addEventListener('click', function close(event) {
+            if (!profilePopover || profilePopover.contains(event.target)) {
+                return;
+            }
+            profilePopover.remove();
+            profilePopover = null;
+            document.removeEventListener('click', close);
+        });
+    }, 0);
+}
+
+function closeNotices() {
+    if (noticesPopover) {
+        noticesPopover.remove();
+        noticesPopover = null;
+    }
+}
+
+function closeProfile() {
+    if (profilePopover) {
+        profilePopover.remove();
+        profilePopover = null;
+    }
 }
 
 async function logout() {
@@ -132,6 +194,7 @@ function toggleNotices() {
         noticesPopover = null;
         return;
     }
+    closeProfile();
 
     const items = ui.allNotices();
     noticesPopover = document.createElement('div');

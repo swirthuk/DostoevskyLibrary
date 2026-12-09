@@ -347,9 +347,32 @@ textarea.input { height: auto; min-height: 76px; padding: 10px 13px; resize: ver
   text-align: center;
 }
 
-.user-chip { display: flex; align-items: center; gap: 9px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.user-chip { display: flex; align-items: center; gap: 9px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.user-chip:hover { background: var(--paper-2); border-color: var(--line-2); }
 .user-chip .avatar { width: 30px; height: 30px; font-size: 12px; }
 .user-chip .user-name { font-size: 13px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-chip .icon { stroke: var(--muted); }
+
+.profile-popover { width: 300px; }
+.profile-head { display: flex; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--line); }
+.profile-head .avatar { width: 44px; height: 44px; font-size: 15px; }
+.profile-head .user-name { font-size: 15px; }
+.profile-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--alert);
+  text-align: left;
+  cursor: pointer;
+}
+.profile-action:hover { background: var(--alert-soft); }
+.profile-action .icon { stroke: var(--alert); }
 
 .content { padding: 28px 32px 56px; max-width: 1320px; width: 100%; }
 
