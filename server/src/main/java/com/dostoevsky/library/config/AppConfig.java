@@ -30,6 +30,11 @@ public final class AppConfig {
         return Paths.get(resolve("covers.dir", "COVERS_DIR", "covers"));
     }
 
+    /** Каталог сайта: HTML, CSS, JavaScript и шрифты. */
+    public static Path webDir() {
+        return Paths.get(resolve("web.dir", "WEB_DIR", "web"));
+    }
+
     /** Файл, в котором хранятся действующие токены сессий. */
     public static Path sessionsFile() {
         return Paths.get(resolve("sessions.file", "SESSIONS_FILE", "sessions.properties"));

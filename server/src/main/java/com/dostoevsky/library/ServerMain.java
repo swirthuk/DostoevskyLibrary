@@ -57,8 +57,8 @@ public final class ServerMain {
         System.out.println();
         System.out.println("  Dostoevsky Library — сервер запущен");
         System.out.println("  ------------------------------------------------");
+        System.out.println("  Сайт:     http://localhost:" + port);
         System.out.println("  API:      http://localhost:" + port + "/api");
-        System.out.println("  Проверка: http://localhost:" + port + "/api/auth/me");
         System.out.println("  БД:       " + DatabaseConfig.getUrl());
         System.out.println("  Обложки:  " + AppConfig.coversDir().toAbsolutePath());
         System.out.println("  Сессии:   " + AppConfig.sessionsFile().toAbsolutePath());

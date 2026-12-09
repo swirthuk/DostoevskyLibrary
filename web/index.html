@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Библиотека им. Ф. М. Достоевского — вход</title>
+    <meta name="description" content="Информационная система университетской библиотеки: каталог, выдача и возврат книг, личный кабинет читателя.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="auth-page">
+
+<div class="auth">
+    <section class="auth-brand">
+        <div class="brand-mark">Д</div>
+        <h1 class="auth-title">Библиотека<br>им. Ф. М. Достоевского</h1>
+        <p class="auth-quote">«Красота спасёт мир»</p>
+        <ul class="auth-points">
+            <li>Каталог фонда и физические экземпляры</li>
+            <li>Выдача и возврат книг по залам</li>
+            <li>Личный кабинет читателя</li>
+        </ul>
+        <p class="auth-note">Информационная система университетской библиотеки</p>
+    </section>
+
+    <section class="auth-panel">
+        <div class="auth-card">
+            <div class="tabs" role="tablist">
+                <button class="tab active" data-tab="login" role="tab">Вход</button>
+                <button class="tab" data-tab="register" role="tab">Регистрация</button>
+            </div>
+
+            <form id="loginForm" class="auth-form" autocomplete="on">
+                <label class="field">
+                    <span>Логин</span>
+                    <input class="input" name="login" autocomplete="username" required autofocus>
+                </label>
+                <label class="field">
+                    <span>Пароль</span>
+                    <input class="input" name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <label class="check">
+                    <input type="checkbox" name="remember" checked>
+                    <span>Запомнить меня на этом компьютере</span>
+                </label>
+                <p class="form-error" id="loginError" hidden></p>
+                <button class="btn btn-primary btn-block" type="submit" id="loginSubmit">Войти</button>
+                <p class="auth-hint">Демо-доступ: <b>admin / admin123</b> · читатель <b>ivanov / reader123</b></p>
+            </form>
+
+            <form id="registerForm" class="auth-form" hidden>
+                <label class="field">
+                    <span>ФИО</span>
+                    <input class="input" name="fullName" autocomplete="name" required>
+                </label>
+
+                <label class="field">
+                    <span>Категория</span>
+                    <select class="select" name="readerType" required>
+                        <option value="Студент">Студент</option>
+                        <option value="Преподаватель">Преподаватель</option>
+                        <option value="Сотрудник ВУЗа">Сотрудник ВУЗа</option>
+                    </select>
+                </label>
+
+                <div class="row" id="studentRow" style="gap:12px">
+                    <label class="field grow" style="flex:1">
+                        <span>Номер студенческого</span>
+                        <input class="input" name="studentTicket" placeholder="СТ-21-001">
+                    </label>
+                    <label class="field" style="flex:1">
+                        <span>Форма обучения</span>
+                        <select class="select" name="studyForm">
+                            <option value="Очная">Очная</option>
+                            <option value="Заочная">Заочная</option>
+                            <option value="Очно-заочная">Очно-заочная</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span>Телефон</span>
+                    <input class="input" name="phone" placeholder="+7 900 000-00-00">
+                </label>
+                <label class="field">
+                    <span>Электронная почта</span>
+                    <input class="input" name="email" type="email" autocomplete="email">
+                </label>
+                <label class="field">
+                    <span>Логин для входа</span>
+                    <input class="input" name="login" autocomplete="username" required>
+                    <small class="muted" id="loginHint">Минимум 3 символа, только латиница и цифры</small>
+                </label>
+                <label class="field">
+                    <span>Пароль</span>
+                    <input class="input" name="password" type="password" autocomplete="new-password" required>
+                    <small class="muted">Не короче 6 символов</small>
+                </label>
+
+                <p class="form-error" id="registerError" hidden></p>
+                <p class="form-ok" id="registerOk" hidden></p>
+                <button class="btn btn-primary btn-block" type="submit" id="registerSubmit">Создать аккаунт</button>
+            </form>
+        </div>
+    </section>
+</div>
+
+<div id="toastRoot"></div>
+<script type="module" src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Библиотека им. Ф. М. Достоевского</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<div class="shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-badge">Д</div>
+            <div>
+                <div class="brand-name">Достоевский</div>
+                <p class="brand-sub">Библиотека вуза</p>
+            </div>
+        </div>
+        <nav class="nav" id="nav" aria-label="Разделы"></nav>
+        <div class="sidebar-user" id="sidebarUser"></div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="icon-btn" id="menuBtn" aria-label="Открыть меню"></button>
+            <div class="topbar-titles">
+                <h1 class="page-title" id="pageTitle"></h1>
+                <p class="page-sub" id="pageSub"></p>
+            </div>
+            <div class="topbar-actions">
+                <div class="search" id="searchBox">
+                    <input id="globalSearch" type="search" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу">
+                </div>
+                <button class="icon-btn" id="bellBtn" aria-label="Уведомления"></button>
+                <div class="user-chip" id="userChip"></div>
+            </div>
+        </header>
+
+        <main class="content" id="content"></main>
+    </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

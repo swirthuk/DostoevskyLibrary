@@ -9,6 +9,7 @@ import com.dostoevsky.library.servlet.CoverServlet;
 import com.dostoevsky.library.servlet.HallServlet;
 import com.dostoevsky.library.servlet.LoanServlet;
 import com.dostoevsky.library.servlet.ReaderServlet;
+import com.dostoevsky.library.servlet.StaticServlet;
 import com.dostoevsky.library.servlet.StatsServlet;
 import jakarta.servlet.Servlet;
 import org.apache.catalina.Context;
@@ -40,6 +41,10 @@ public final class WebConfig {
         register(tomcat, context, "loanServlet", new LoanServlet(), "/api/loans/*");
         register(tomcat, context, "statsServlet", new StatsServlet(), "/api/stats");
         register(tomcat, context, "coverServlet", new CoverServlet(), "/api/covers/*");
+
+        // Сайт: отдаётся тем же сервером, что и API (см. StaticServlet).
+        // Шаблон "/" — самый общий, поэтому проверяется последним.
+        register(tomcat, context, "staticServlet", new StaticServlet(), "/");
     }
 
     private static void register(Tomcat tomcat, Context context, String name,
@@ -56,7 +61,8 @@ public final class WebConfig {
 
         FilterMap mapping = new FilterMap();
         mapping.setFilterName(name);
-        mapping.addURLPattern("/*");
+        // фильтр нужен только для API: страницы сайта и картинки доступны без входа
+        mapping.addURLPattern("/api/*");
         context.addFilterMap(mapping);
     }
 }

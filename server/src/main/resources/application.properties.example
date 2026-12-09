@@ -15,6 +15,9 @@ server.port=8080
 # Каталог с файлами обложек (относительно каталога запуска сервера)
 covers.dir=covers
 
+# Каталог сайта: HTML, CSS, JavaScript и шрифты
+web.dir=web
+
 # Файл с действующими токенами сессий
 sessions.file=sessions.json
 

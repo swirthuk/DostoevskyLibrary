@@ -60,7 +60,7 @@ public class ApiFilter implements Filter {
         }
         try {
             sessions.find(token).ifPresent(Session::start);
-            if (!PUBLIC.contains(req.getRequestURI()) && !Session.isAuthenticated()) {
+            if (!isPublic(req) && !Session.isAuthenticated()) {
                 throw new UnauthorizedException("Требуется вход: сессия не найдена или истекла");
             }
             chain.doFilter(request, response);
@@ -73,6 +73,19 @@ public class ApiFilter implements Filter {
         } finally {
             Session.logout();
         }
+    }
+
+    /**
+     * Адреса, доступные без входа: сам вход, регистрация, проверка логина
+     * и картинки обложек (браузер загружает их тегом {@code <img>}, который
+     * не умеет прикладывать заголовок с токеном).
+     */
+    private boolean isPublic(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        if (PUBLIC.contains(path)) {
+            return true;
+        }
+        return "GET".equalsIgnoreCase(request.getMethod()) && path.startsWith("/api/covers/");
     }
 
     /** Токен из заголовка Authorization или null. */

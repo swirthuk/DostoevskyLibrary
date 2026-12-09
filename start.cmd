@@ -3,7 +3,7 @@ rem ============================================================
 rem  Dostoevsky Library - start everything with one click.
 rem    1) server in its own window (Apache Tomcat on :8080)
 rem    2) waits until the API answers
-rem    3) client (JavaFX)
+rem    3) opens the site in the default browser
 rem
 rem  ASCII-only on purpose: cmd reads batch files in the OEM code
 rem  page, non-ASCII comments break parsing.
@@ -28,9 +28,8 @@ ping -n 2 127.0.0.1 >nul
 goto wait
 
 :ready
-echo server is up, starting client...
-echo.
-call run.cmd
+echo server is up, opening the site...
+start "" "http://localhost:8080"
 exit /b 0
 
 :timeout

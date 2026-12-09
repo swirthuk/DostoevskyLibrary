@@ -14,7 +14,6 @@
 
     <modules>
         <module>server</module>
-        <module>client</module>
     </modules>
 
     <properties>
@@ -22,7 +21,6 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>25</maven.compiler.release>
 
-        <javafx.version>22.0.1</javafx.version>
         <junit.version>5.10.2</junit.version>
         <gson.version>2.11.0</gson.version>
         <tomcat.version>10.1.62</tomcat.version>
@@ -37,18 +35,6 @@
                 <groupId>com.google.code.gson</groupId>
                 <artifactId>gson</artifactId>
                 <version>${gson.version}</version>
-            </dependency>
-
-            <!-- JavaFX: только клиент -->
-            <dependency>
-                <groupId>org.openjfx</groupId>
-                <artifactId>javafx-controls</artifactId>
-                <version>${javafx.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.openjfx</groupId>
-                <artifactId>javafx-fxml</artifactId>
-                <version>${javafx.version}</version>
             </dependency>
 
             <!-- Сервер -->
